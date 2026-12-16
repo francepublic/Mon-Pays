@@ -1,112 +1,1723 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+  <!-- Encodage UTF-8 et configuration responsive pour écrans de bureau, tablettes et mobiles -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Bienvenue sur notre page d'accueil">
-  <title>Bienvenue</title>
+  <title>Mon Pays — Organisation et Finances Publiques de la France</title>
   <style>
+    /* =====================================================================
+       PALETTE ET VARIABLES DE STYLE WINDOWS 95/98 AUTHENTIQUE
+       ===================================================================== */
     :root {
-      color-scheme: light;
-      --background: #f5f7fb;
-      --surface: #ffffff;
-      --text: #171a20;
-      --muted: #666d7a;
-      --primary: #635bff;
-      --primary-hover: #5048dc;
+      --win-bg: #c0c0c0;
+      --win-light: #ffffff;
+      --win-highlight: #dfdfdf;
+      --win-shadow: #808080;
+      --win-dark: #000000;
+      --win-blue: #000080;
+      --win-blue-light: #1084d0;
+      --sky-tint: #eef5fc;
+      --sky-border: #8cb4dc;
+      --font-win: "MS Sans Serif", "Tahoma", "Segoe UI", Arial, sans-serif;
     }
 
     * {
       box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
 
     body {
-      margin: 0;
+      background-color: #3a6ea5;
+      font-family: var(--font-win);
+      font-size: 12px;
+      color: #000000;
       min-height: 100vh;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color: var(--text);
-      background:
-        radial-gradient(circle at 15% 15%, rgba(99, 91, 255, 0.12), transparent 28rem),
-        radial-gradient(circle at 85% 85%, rgba(44, 190, 160, 0.12), transparent 24rem),
-        var(--background);
-      display: grid;
-      place-items: center;
-      padding: 24px;
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      padding: 8px;
+      user-select: none;
     }
 
-    main {
-      width: min(680px, 100%);
-      padding: clamp(32px, 7vw, 64px);
-      text-align: center;
-      background: rgba(255, 255, 255, 0.9);
-      border: 1px solid rgba(23, 26, 32, 0.08);
-      border-radius: 24px;
-      box-shadow: 0 24px 60px rgba(35, 38, 48, 0.12);
-      backdrop-filter: blur(12px);
+    /* Bordures en relief 3D Windows 95/98 */
+    .win-outset {
+      background-color: var(--win-bg);
+      border-top: 2px solid var(--win-light);
+      border-left: 2px solid var(--win-light);
+      border-right: 2px solid var(--win-dark);
+      border-bottom: 2px solid var(--win-dark);
+      box-shadow: inset 1px 1px 0 var(--win-highlight), inset -1px -1px 0 var(--win-shadow);
     }
 
-    .badge {
-      display: inline-block;
-      margin: 0 0 20px;
-      padding: 8px 12px;
-      border-radius: 999px;
-      color: var(--primary);
-      background: rgba(99, 91, 255, 0.1);
-      font-size: 0.875rem;
-      font-weight: 700;
+    .win-inset {
+      background-color: #ffffff;
+      border-top: 2px solid var(--win-shadow);
+      border-left: 2px solid var(--win-shadow);
+      border-right: 2px solid var(--win-light);
+      border-bottom: 2px solid var(--win-light);
+      box-shadow: inset 1px 1px 0 var(--win-dark), inset -1px -1px 0 var(--win-highlight);
     }
 
-    h1 {
-      margin: 0;
-      font-size: clamp(2.25rem, 8vw, 4.5rem);
-      line-height: 1;
-      letter-spacing: -0.055em;
+    .win-panel-inset {
+      border-top: 1px solid var(--win-shadow);
+      border-left: 1px solid var(--win-shadow);
+      border-right: 1px solid var(--win-light);
+      border-bottom: 1px solid var(--win-light);
     }
 
-    p {
-      max-width: 510px;
-      margin: 24px auto 32px;
-      color: var(--muted);
-      font-size: clamp(1rem, 2vw, 1.125rem);
-      line-height: 1.7;
+    .win-btn {
+      background-color: var(--win-bg);
+      border-top: 2px solid var(--win-light);
+      border-left: 2px solid var(--win-light);
+      border-right: 2px solid var(--win-dark);
+      border-bottom: 2px solid var(--win-dark);
+      box-shadow: inset 1px 1px 0 var(--win-highlight), inset -1px -1px 0 var(--win-shadow);
+      padding: 4px 10px;
+      font-family: var(--font-win);
+      font-size: 12px;
+      cursor: pointer;
+      color: #000000;
+      min-height: 28px;
     }
 
-    a {
-      display: inline-block;
-      padding: 14px 22px;
-      border-radius: 12px;
+    .win-btn:active {
+      border-top: 2px solid var(--win-dark);
+      border-left: 2px solid var(--win-dark);
+      border-right: 2px solid var(--win-light);
+      border-bottom: 2px solid var(--win-light);
+      box-shadow: inset 1px 1px 0 var(--win-shadow);
+      padding: 5px 9px 3px 11px;
+    }
+
+    /* =====================================================================
+       STRUCTURE DE LA FENÊTRE PRINCIPALE EXPLORATEUR
+       ===================================================================== */
+    .explorer-window {
+      width: 100%;
+      max-width: 1280px;
+      display: flex;
+      flex-direction: column;
+      min-height: calc(100vh - 16px);
+    }
+
+    /* Barre de titre bleue dégradée */
+    .title-bar {
+      background: linear-gradient(90deg, var(--win-blue) 0%, var(--win-blue-light) 100%);
       color: #ffffff;
-      background: var(--primary);
-      font-weight: 700;
-      text-decoration: none;
-      box-shadow: 0 10px 24px rgba(99, 91, 255, 0.25);
-      transition: transform 160ms ease, background 160ms ease, box-shadow 160ms ease;
+      padding: 3px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: bold;
+      font-size: 12px;
+      margin: 2px;
     }
 
-    a:hover {
-      background: var(--primary-hover);
-      transform: translateY(-2px);
-      box-shadow: 0 14px 28px rgba(99, 91, 255, 0.3);
+    .title-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
-    a:focus-visible {
-      outline: 3px solid rgba(99, 91, 255, 0.35);
-      outline-offset: 4px;
+    .title-controls {
+      display: flex;
+      gap: 2px;
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      a {
-        transition: none;
+    .title-ctrl-btn {
+      width: 16px;
+      height: 14px;
+      background: var(--win-bg);
+      border-top: 1px solid var(--win-light);
+      border-left: 1px solid var(--win-light);
+      border-right: 1px solid var(--win-dark);
+      border-bottom: 1px solid var(--win-dark);
+      color: #000;
+      font-size: 10px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+
+    /* Barre de menu unique en en-tête */
+    .menu-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      padding: 3px 6px;
+      border-bottom: 1px solid var(--win-shadow);
+      gap: 4px;
+    }
+
+    .menu-grip {
+      width: 3px;
+      height: 18px;
+      border-left: 1px solid var(--win-light);
+      border-right: 1px solid var(--win-shadow);
+      margin-right: 4px;
+    }
+
+    .menu-item {
+      padding: 5px 10px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      font-size: 12px;
+      background: transparent;
+      font-family: var(--font-win);
+      color: #000000;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 28px;
+    }
+
+    .menu-item:hover {
+      border-top: 1px solid var(--win-light);
+      border-left: 1px solid var(--win-light);
+      border-right: 1px solid var(--win-shadow);
+      border-bottom: 1px solid var(--win-shadow);
+    }
+
+    .menu-item.active {
+      border-top: 1px solid var(--win-shadow);
+      border-left: 1px solid var(--win-shadow);
+      border-right: 1px solid var(--win-light);
+      border-bottom: 1px solid var(--win-light);
+      background-color: #d4d0c8;
+      font-weight: bold;
+    }
+
+    .menu-item u {
+      text-decoration: underline;
+    }
+
+    /* Barre d'adresse façon Explorateur */
+    .address-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 6px;
+      border-top: 1px solid var(--win-light);
+      border-bottom: 1px solid var(--win-shadow);
+    }
+
+    .address-label {
+      color: #000000;
+      white-space: nowrap;
+    }
+
+    .address-box {
+      flex: 1;
+      padding: 3px 6px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      overflow: hidden;
+    }
+
+    .address-box span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* =====================================================================
+       ESPACE CENTRAL SCINDÉ EN DEUX VOLETS (DOSSIERS + CONTENU)
+       ===================================================================== */
+    .workspace {
+      display: flex;
+      flex: 1;
+      padding: 3px;
+      gap: 4px;
+      min-height: 0;
+    }
+
+    /* Volet gauche : Arborescence des dossiers */
+    .left-pane {
+      width: 275px;
+      min-width: 230px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pane-header {
+      background-color: var(--win-bg);
+      padding: 4px 6px;
+      border-bottom: 1px solid var(--win-shadow);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: bold;
+    }
+
+    .tree-container {
+      flex: 1;
+      padding: 6px;
+      overflow-y: auto;
+      background: #ffffff;
+    }
+
+    .tree-node {
+      list-style: none;
+    }
+
+    .tree-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 3px;
+      cursor: pointer;
+      white-space: nowrap;
+      min-height: 24px;
+    }
+
+    .tree-row:hover .tree-label {
+      text-decoration: underline;
+    }
+
+    /* Sélection surlignée en bleu roi #000080 avec contour pointillé */
+    .tree-row.selected .tree-label {
+      background-color: var(--win-blue);
+      color: #ffffff;
+      outline: 1px dotted #ffff00;
+      padding: 1px 4px;
+    }
+
+    .tree-label {
+      padding: 1px 4px;
+    }
+
+    .tree-children {
+      margin-left: 14px;
+      padding-left: 8px;
+      border-left: 1px dotted #808080;
+    }
+
+    .tree-children.collapsed {
+      display: none;
+    }
+
+    .pm-box {
+      width: 13px;
+      height: 13px;
+      border: 1px solid #808080;
+      background: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      line-height: 1;
+      font-family: monospace;
+      color: #000000;
+      flex-shrink: 0;
+    }
+
+    .pm-spacer {
+      width: 13px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    /* Volet droit : Contenu principal */
+    .right-pane {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: #ffffff;
+      overflow-y: auto;
+      min-width: 0;
+    }
+
+    /* En-têtes de colonnes style Explorateur */
+    .col-headers {
+      display: grid;
+      grid-template-columns: 2fr 1.2fr 1fr;
+      background: var(--win-bg);
+      border-bottom: 1px solid var(--win-dark);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .col-head {
+      padding: 4px 8px;
+      border-top: 1px solid var(--win-light);
+      border-left: 1px solid var(--win-light);
+      border-right: 1px solid var(--win-shadow);
+      border-bottom: 1px solid var(--win-shadow);
+      font-weight: bold;
+      font-size: 12px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .right-content {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* =====================================================================
+       BANNIÈRE D'ACCUEIL & SECTIONS THÉMATIQUES
+       ===================================================================== */
+    .welcome-box {
+      background-color: var(--sky-tint);
+      border: 1px solid var(--sky-border);
+      padding: 14px 16px;
+    }
+
+    .welcome-title {
+      font-size: 20px;
+      font-weight: bold;
+      color: var(--win-blue);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .welcome-desc {
+      line-height: 1.5;
+      color: #111111;
+      margin-bottom: 10px;
+    }
+
+    .audience-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 8px;
+    }
+
+    .audience-card {
+      background: #ffffff;
+      border: 1px solid #b5cde5;
+      padding: 8px;
+      line-height: 1.4;
+    }
+
+    .audience-card strong {
+      color: var(--win-blue);
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .section-panel {
+      background: #f5f9fd;
+      border: 1px solid var(--sky-border);
+      padding: 12px;
+    }
+
+    .section-panel h2 {
+      font-size: 15px;
+      color: var(--win-blue);
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--sky-border);
+      padding-bottom: 4px;
+    }
+
+    /* =====================================================================
+       BARRE DE FILTRES EN CASCADE (ÉTAT > RÉGION > DÉPARTEMENT > COMMUNE)
+       ===================================================================== */
+    .filter-bar {
+      background: var(--win-bg);
+      padding: 8px 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 140px;
+      flex: 1;
+    }
+
+    .filter-group label {
+      font-weight: bold;
+      font-size: 11px;
+    }
+
+    .win-select {
+      font-family: var(--font-win);
+      font-size: 12px;
+      padding: 4px 5px;
+      min-height: 28px;
+      background: #ffffff;
+      border-top: 2px solid var(--win-shadow);
+      border-left: 2px solid var(--win-shadow);
+      border-right: 2px solid var(--win-light);
+      border-bottom: 2px solid var(--win-light);
+    }
+
+    /* =====================================================================
+       CARTE DE FRANCE INTERACTIVE + PANNEAU "QUE VOULEZ-VOUS SAVOIR ?"
+       ===================================================================== */
+    .map-and-query {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .workspace {
+        flex-direction: column;
       }
+      .left-pane {
+        width: 100%;
+        min-width: 0;
+        max-height: 220px;
+      }
+      .map-and-query {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      body {
+        padding: 4px;
+      }
+      .col-headers {
+        grid-template-columns: 1.5fr 1fr 0.9fr;
+      }
+    }
+
+    .map-box {
+      background: #eef6fc;
+      border: 1px solid var(--sky-border);
+      padding: 10px;
+    }
+
+    .map-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-bottom: 6px;
+      font-weight: bold;
+      color: var(--win-blue);
+    }
+
+    .france-svg {
+      width: 100%;
+      height: auto;
+      max-height: 360px;
+      display: block;
+      background: #dff0fc;
+      border: 1px solid #9ec2e6;
+    }
+
+    .region-shape {
+      fill: #ffffff;
+      stroke: #4b7bb0;
+      stroke-width: 1.5;
+      cursor: pointer;
+    }
+
+    .region-shape:hover {
+      fill: #cce4fa;
+    }
+
+    .region-shape.active-region {
+      fill: #7ab3ef;
+      stroke: #000080;
+      stroke-width: 2;
+    }
+
+    /* Repères villes strictement fixes au survol (aucune transformation/échelle) */
+    .map-pin {
+      cursor: pointer;
+    }
+
+    .map-pin circle {
+      fill: #d32f2f;
+      stroke: #ffffff;
+      stroke-width: 1.5;
+    }
+
+    .map-pin:hover circle {
+      fill: #000080;
+    }
+
+    .map-pin text {
+      font-family: var(--font-win);
+      font-size: 10px;
+      font-weight: bold;
+      fill: #000000;
+    }
+
+    /* Panneau "Que voulez-vous savoir ?" */
+    .query-box {
+      background: #ffffff;
+      border: 1px solid var(--sky-border);
+      padding: 10px;
+    }
+
+    .entity-badge {
+      background: var(--win-blue);
+      color: #ffffff;
+      padding: 6px 8px;
+      font-weight: bold;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .query-prompt {
+      font-weight: bold;
+      font-size: 13px;
+      color: var(--win-blue);
+      margin-bottom: 8px;
+    }
+
+    .query-options {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .query-option-btn {
+      text-align: left;
+      background: #f2f7fc;
+      border: 1px solid #9ec2e6;
+      padding: 7px 8px;
+      cursor: pointer;
+      font-family: var(--font-win);
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: #000000;
+      min-height: 34px;
+    }
+
+    .query-option-btn:hover {
+      background: #d9ebfc;
+      border-color: var(--win-blue);
+    }
+
+    .query-option-btn.selected-q {
+      background: var(--win-blue);
+      color: #ffffff;
+      font-weight: bold;
+    }
+
+    .query-answer {
+      background: #f9fcff;
+      border: 1px solid #8cb4dc;
+      padding: 9px;
+      line-height: 1.45;
+    }
+
+    /* Tableau détaillé façon Explorateur Windows */
+    .win-file-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      margin-top: 6px;
+    }
+
+    .win-file-table th {
+      background: var(--win-bg);
+      text-align: left;
+      padding: 4px 6px;
+      border-top: 1px solid var(--win-light);
+      border-left: 1px solid var(--win-light);
+      border-right: 1px solid var(--win-shadow);
+      border-bottom: 1px solid var(--win-shadow);
+    }
+
+    .win-file-table td {
+      padding: 5px 6px;
+      border-bottom: 1px solid #e6eef8;
+    }
+
+    .win-file-table tr:hover td {
+      background: #e6f1fc;
+    }
+
+    .bar-track {
+      background: #dbe8f6;
+      height: 12px;
+      width: 100%;
+      border: 1px solid #8cb4dc;
+    }
+
+    .bar-fill {
+      background: #1084d0;
+      height: 100%;
+    }
+
+    /* Barre d'état inférieure */
+    .status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 2px 3px;
+      border-top: 1px solid var(--win-light);
+      font-size: 11px;
+    }
+
+    .status-cell {
+      padding: 3px 6px;
     }
   </style>
 </head>
 <body>
-  <main>
-    <span class="badge">Nouveau</span>
-    <h1>Bienvenue</h1>
-    <p>Votre idée commence ici. Cette page d'accueil élégante et responsive vous offre une base simple, moderne et prête à personnaliser.</p>
-    <a href="#commencer">Commencer</a>
-  </main>
+
+  <!-- Fenêtre principale style Explorateur Windows 95/98 -->
+  <div class="explorer-window win-outset">
+    <!-- Barre de titre -->
+    <div class="title-bar">
+      <div class="title-bar-left">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+          <rect x="1" y="3" width="14" height="11" fill="#ffcc00" stroke="#000" stroke-width="1"/>
+          <path d="M1 3 L6 3 L7 5 L15 5" fill="#ffe680" stroke="#000" stroke-width="1"/>
+          <circle cx="11" cy="10" r="3" fill="#87cefa" stroke="#000" stroke-width="1"/>
+          <line x1="13" y1="12" x2="15" y2="14" stroke="#000" stroke-width="1.5"/>
+        </svg>
+        <span>Exploring - Mon Pays (C:)</span>
+      </div>
+      <div class="title-controls">
+        <span class="title-ctrl-btn" aria-hidden="true">_</span>
+        <span class="title-ctrl-btn" aria-hidden="true">□</span>
+        <span class="title-ctrl-btn" aria-hidden="true">×</span>
+      </div>
+    </div>
+
+    <!-- Barre de menu unique en en-tête -->
+    <nav class="menu-bar" aria-label="Menu principal">
+      <span class="menu-grip" aria-hidden="true"></span>
+      <button type="button" class="menu-item active" data-tab="accueil" onclick="switchTab('accueil')">
+        <span><u>A</u>ccueil</span>
+      </button>
+      <button type="button" class="menu-item" data-tab="etat" onclick="switchTab('etat')">
+        <span><u>B</u>udget de l'État</span>
+      </button>
+      <button type="button" class="menu-item" data-tab="regions" onclick="switchTab('regions')">
+        <span>Budget des <u>r</u>égions</span>
+      </button>
+      <button type="button" class="menu-item" data-tab="votes" onclick="switchTab('votes')">
+        <span>Résultats des <u>v</u>otes</span>
+      </button>
+      <button type="button" class="menu-item" data-tab="admin" onclick="switchTab('admin')">
+        <span>Ad<u>m</u>inistration</span>
+      </button>
+    </nav>
+
+    <!-- Barre d'adresse -->
+    <div class="address-bar">
+      <span class="address-label">Adresse :</span>
+      <div class="address-box win-panel-inset" id="address-path">
+        <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M1 3 H6 L8 5 H15 V13 H1 Z" fill="#ffd700" stroke="#000" stroke-width="1"/>
+        </svg>
+        <span>C:\Mon Pays\République Française (État)</span>
+      </div>
+    </div>
+
+    <!-- Espace central scindé en deux volets -->
+    <div class="workspace">
+      <!-- Volet gauche : Arborescence des dossiers -->
+      <aside class="left-pane win-inset" aria-label="Arborescence des territoires">
+        <div class="pane-header">
+          <span>Dossiers</span>
+          <span aria-hidden="true">×</span>
+        </div>
+        <div class="tree-container" id="folder-tree">
+          <ul class="tree-node">
+            <li>
+              <div class="tree-row" onclick="selectEntity('etat', '', '', '')">
+                <span class="pm-spacer"></span>
+                <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true">
+                  <rect x="2" y="2" width="12" height="9" fill="#87cefa" stroke="#000"/>
+                  <rect x="4" y="12" width="8" height="2" fill="#808080" stroke="#000"/>
+                </svg>
+                <span class="tree-label">Bureau</span>
+              </div>
+              <ul class="tree-children">
+                <li>
+                  <div class="tree-row selected" id="tree-etat" onclick="selectEntity('etat', '', '', '')">
+                    <span class="pm-box" onclick="toggleBranch(event, 'branch-france')">-</span>
+                    <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true">
+                      <path d="M1 3 H6 L8 5 H15 V13 H1 Z" fill="#ffd700" stroke="#000"/>
+                    </svg>
+                    <span class="tree-label">Mon Pays (État - C:)</span>
+                  </div>
+                  <ul class="tree-children" id="branch-france">
+                    <!-- Île-de-France -->
+                    <li>
+                      <div class="tree-row" id="tree-reg-idf" onclick="selectEntity('region', 'idf', '', '')">
+                        <span class="pm-box" onclick="toggleBranch(event, 'branch-idf')">+</span>
+                        <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true">
+                          <path d="M1 3 H6 L8 5 H15 V13 H1 Z" fill="#ffd700" stroke="#000"/>
+                        </svg>
+                        <span class="tree-label">Île-de-France</span>
+                      </div>
+                      <ul class="tree-children collapsed" id="branch-idf">
+                        <li>
+                          <div class="tree-row" onclick="selectEntity('departement', 'idf', '75', 'Paris')">
+                            <span class="pm-spacer"></span>
+                            <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true">
+                              <path d="M1 3 H6 L8 5 H15 V13 H1 Z" fill="#ffe680" stroke="#000"/>
+                            </svg>
+                            <span class="tree-label">Paris (75)</span>
+                          </div>
+                        </li>
+                        <li>
+                          <div class="tree-row" onclick="selectEntity('departement', 'idf', '78', 'Versailles')">
+                            <span class="pm-spacer"></span>
+                            <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true">
+                              <path d="M1 3 H6 L8 5 H15 V13 H1 Z" fill="#ffe680" stroke="#000"/>
+                            </svg>
+                            <span class="tree-label">Yvelines (78)</span>
+                          </div>
+                        </li>
+                      </ul>
+                    </li>
+
+                    <!-- Centre-Val de Loire -->
+                    <li>
+                      <div class="tree-row" id="tree-reg-cvl" onclick="selectEntity('region', 'cvl', '', '')">
+                        <span class="pm-box" onclick="toggleBranch(event, 'branch-cvl')">+</span>
+                        <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true">
+                          <path d="M1 3 H6 L8 5 H15 V13 H1 Z" fill="#ffd700" stroke="#000"/>
+                        </svg>
+                        <span class="tree-label">Centre-Val de Loire</span>
+                      </div>
+                      <ul class="tree-children collapsed" id="branch-cvl">
+                        <li>
+                          <div class="tree-row" onclick="selectEntity('departement', 'cvl', '37', 'Tours')">
+                            <span class="pm-spacer"></span>
+                            <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true">
+                              <path d="M1 3 H6 L8 5 H15 V13 H1 Z" fill="#ffe680" stroke="#000"/>
+                            </svg>
+                            <span class="tree-label">Indre-et-Loire (37)</span>
+                          </div>
+                        </li>
+                        <li>
+                          <div class="tree-row" onclick="selectEntity('departement', 'cvl', '45', 'Orléans')">
+                            <span class="pm-spacer"></span>
+                            <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true">
+                              <path d="M1 3 H6 L8 5 H15 V13 H1 Z" fill="#ffe680" stroke="#000"/>
+                            </svg>
+                            <span class="tree-label">Loiret (45)</span>
+                          </div>
+                        </li>
+                      </ul>
+                    </li>
+
+                    <!-- Auvergne-Rhône-Alpes -->
+                    <li>
+                      <div class="tree-row" id="tree-reg-ara" onclick="selectEntity('region', 'ara', '', '')">
+                        <span class="pm-box" onclick="toggleBranch(event, 'branch-ara')">+</span>
+                        <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true">
+                          <path d="M1 3 H6 L8 5 H15 V13 H1 Z" fill="#ffd700" stroke="#000"/>
+                        </svg>
+                        <span class="tree-label">Auvergne-Rhône-Alpes</span>
+                      </div>
+                      <ul class="tree-children collapsed" id="branch-ara">
+                        <li>
+                          <div class="tree-row" onclick="selectEntity('departement', 'ara', '69', 'Lyon')">
+                            <span class="pm-spacer"></span>
+                            <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true">
+                              <path d="M1 3 H6 L8 5 H15 V13 H1 Z" fill="#ffe680" stroke="#000"/>
+                            </svg>
+                            <span class="tree-label">Rhône (69)</span>
+                          </div>
+                        </li>
+                        <li>
+                          <div class="tree-row" onclick="selectEntity('departement', 'ara', '38', 'Grenoble')">
+                            <span class="pm-spacer"></span>
+                            <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true">
+                              <path d="M1 3 H6 L8 5 H15 V13 H1 Z" fill="#ffe680" stroke="#000"/>
+                            </svg>
+                            <span class="tree-label">Isère (38)</span>
+                          </div>
+                        </li>
+                      </ul>
+                    </li>
+
+                    <!-- Nouvelle-Aquitaine -->
+                    <li>
+                      <div class="tree-row" id="tree-reg-naq" onclick="selectEntity('region', 'naq', '', '')">
+                        <span class="pm-box" onclick="toggleBranch(event, 'branch-naq')">+</span>
+                        <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true">
+                          <path d="M1 3 H6 L8 5 H15 V13 H1 Z" fill="#ffd700" stroke="#000"/>
+                        </svg>
+                        <span class="tree-label">Nouvelle-Aquitaine</span>
+                      </div>
+                      <ul class="tree-children collapsed" id="branch-naq">
+                        <li>
+                          <div class="tree-row" onclick="selectEntity('departement', 'naq', '33', 'Bordeaux')">
+                            <span class="pm-spacer"></span>
+                            <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true">
+                              <path d="M1 3 H6 L8 5 H15 V13 H1 Z" fill="#ffe680" stroke="#000"/>
+                            </svg>
+                            <span class="tree-label">Gironde (33)</span>
+                          </div>
+                        </li>
+                      </ul>
+                    </li>
+
+                    <!-- Porte-documents jaune -->
+                    <li>
+                      <div class="tree-row" onclick="switchTab('etat')">
+                        <span class="pm-spacer"></span>
+                        <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true">
+                          <rect x="5" y="2" width="6" height="2" fill="none" stroke="#806000" stroke-width="1.2"/>
+                          <rect x="2" y="4" width="12" height="10" rx="1" fill="#ffcc00" stroke="#000" stroke-width="1"/>
+                          <line x1="2" y1="8" x2="14" y2="8" stroke="#996600" stroke-width="1"/>
+                          <rect x="7" y="7" width="2" height="2.5" fill="#ffffff" stroke="#000" stroke-width="0.7"/>
+                        </svg>
+                        <span class="tree-label">Porte-documents (Budgets)</span>
+                      </div>
+                    </li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </aside>
+
+      <!-- Volet droit : Contenu principal et vue détaillée en colonnes -->
+      <main class="right-pane win-inset">
+        <div class="col-headers">
+          <div class="col-head">Nom de l'entité / Rubrique</div>
+          <div class="col-head">Échelon / Budget</div>
+          <div class="col-head">Type de dossier</div>
+        </div>
+
+        <div class="right-content">
+          <!-- Contenu spécifique aux onglets sélectionnés dans le menu supérieur -->
+          <div id="top-tab-panel"></div>
+
+          <!-- Encadré d'accueil expliquant le site et son public -->
+          <section class="welcome-box" id="welcome-section">
+            <h1 class="welcome-title">
+              <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="2" y="4" width="6.6" height="16" fill="#002395"/>
+                <rect x="8.6" y="4" width="6.8" height="16" fill="#ffffff"/>
+                <rect x="15.4" y="4" width="6.6" height="16" fill="#ed2939"/>
+                <rect x="2" y="4" width="20" height="16" fill="none" stroke="#000000" stroke-width="1.2"/>
+              </svg>
+              Bienvenue sur Mon Pays
+            </h1>
+            <p class="welcome-desc">
+              <strong>Mon Pays</strong> est un site d'information et de pédagogie consacré à l'organisation de la France : répartition des dépenses publiques, fonctionnement des administrations, résultats des scrutins et compétences des différents territoires.
+            </p>
+            <div class="audience-grid">
+              <div class="audience-card">
+                <strong>À quoi sert le site ?</strong>
+                Clarifier le rôle de chaque niveau public et montrer comment sont financés et gérés les services publics.
+              </div>
+              <div class="audience-card">
+                <strong>À qui il est destiné ?</strong>
+                Aux citoyens curieux de comprendre les politiques publiques, aux élèves, étudiants et personnes préparant des concours.
+              </div>
+              <div class="audience-card">
+                <strong>Comment l'utiliser ?</strong>
+                Choisissez un thème dans le menu du haut, filtrez par territoire au-dessus de la carte ou cliquez directement sur la carte.
+              </div>
+            </div>
+          </section>
+
+          <!-- Barre de recherche par filtres en cascade : État > Région > Département > Commune -->
+          <section class="filter-bar win-outset" aria-label="Recherche territoriale par filtres">
+            <div class="filter-group">
+              <label for="filter-level">1. État / Échelon :</label>
+              <select id="filter-level" class="win-select" onchange="onFilterChange('level')">
+                <option value="etat">État (France entière)</option>
+                <option value="region">Région</option>
+                <option value="departement">Département</option>
+                <option value="commune">Commune</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label for="filter-region">2. Région :</label>
+              <select id="filter-region" class="win-select" onchange="onFilterChange('region')">
+                <option value="">-- Toutes les régions --</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label for="filter-dept">3. Département :</label>
+              <select id="filter-dept" class="win-select" onchange="onFilterChange('dept')" disabled>
+                <option value="">-- Sélectionner --</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label for="filter-commune">4. Commune :</label>
+              <select id="filter-commune" class="win-select" onchange="onFilterChange('commune')" disabled>
+                <option value="">-- Sélectionner --</option>
+              </select>
+            </div>
+            <button type="button" class="win-btn" onclick="resetToState()">Réinitialiser (État)</button>
+          </section>
+
+          <!-- Carte de France interactive + Menu "Que voulez-vous savoir ?" -->
+          <section class="map-and-query">
+            <div class="map-box">
+              <div class="map-header">
+                <span>Carte interactive de la France</span>
+                <span style="font-size:11px; font-weight:normal;">Cliquez sur une région ou une ville</span>
+              </div>
+              <svg class="france-svg" viewBox="0 0 420 400" role="img" aria-label="Carte des entités administratives de la France">
+                <!-- Régions cliquables -->
+                <polygon id="reg-hdf" class="region-shape" points="210,20 255,30 250,75 200,72" onclick="selectEntity('region', 'hdf', '', '')"/>
+                <polygon id="reg-nor" class="region-shape" points="120,75 200,72 195,115 115,112" onclick="selectEntity('region', 'nor', '', '')"/>
+                <polygon id="reg-idf" class="region-shape" points="200,72 245,75 242,115 195,115" onclick="selectEntity('region', 'idf', '', '')"/>
+                <polygon id="reg-ges" class="region-shape" points="250,55 340,75 330,145 242,115" onclick="selectEntity('region', 'ges', '', '')"/>
+                <polygon id="reg-bre" class="region-shape" points="35,110 115,112 110,155 30,145" onclick="selectEntity('region', 'bre', '', '')"/>
+                <polygon id="reg-pdl" class="region-shape" points="110,115 165,115 160,185 100,180" onclick="selectEntity('region', 'pdl', '', '')"/>
+                <polygon id="reg-cvl" class="region-shape" points="165,115 235,115 230,190 160,185" onclick="selectEntity('region', 'cvl', '', '')"/>
+                <polygon id="reg-bfc" class="region-shape" points="235,115 325,145 310,210 230,190" onclick="selectEntity('region', 'bfc', '', '')"/>
+                <polygon id="reg-naq" class="region-shape" points="105,180 195,190 185,320 115,315" onclick="selectEntity('region', 'naq', '', '')"/>
+                <polygon id="reg-ara" class="region-shape" points="225,190 325,210 315,285 220,275" onclick="selectEntity('region', 'ara', '', '')"/>
+                <polygon id="reg-occ" class="region-shape" points="185,275 265,275 260,355 170,350" onclick="selectEntity('region', 'occ', '', '')"/>
+                <polygon id="reg-pac" class="region-shape" points="265,285 350,285 345,345 265,340" onclick="selectEntity('region', 'pac', '', '')"/>
+                <polygon id="reg-cor" class="region-shape" points="370,325 395,325 392,375 368,375" onclick="selectEntity('region', 'cor', '', '')"/>
+
+                <!-- Points repères fixes au survol -->
+                <g class="map-pin" onclick="selectEntity('commune', 'idf', '75', 'Paris')">
+                  <circle cx="218" cy="94" r="5"/>
+                  <text x="226" y="97">Paris</text>
+                </g>
+                <g class="map-pin" onclick="selectEntity('commune', 'cvl', '37', 'Tours')">
+                  <circle cx="178" cy="152" r="5"/>
+                  <text x="186" y="155">Tours</text>
+                </g>
+                <g class="map-pin" onclick="selectEntity('commune', 'ara', '69', 'Lyon')">
+                  <circle cx="272" cy="232" r="5"/>
+                  <text x="280" y="235">Lyon</text>
+                </g>
+                <g class="map-pin" onclick="selectEntity('commune', 'naq', '33', 'Bordeaux')">
+                  <circle cx="135" cy="252" r="5"/>
+                  <text x="143" y="255">Bordeaux</text>
+                </g>
+                <g class="map-pin" onclick="selectEntity('commune', 'pac', '13', 'Marseille')">
+                  <circle cx="295" cy="328" r="5"/>
+                  <text x="303" y="331">Marseille</text>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Menu interactif "Que voulez-vous savoir ?" -->
+            <div class="query-box">
+              <div class="entity-badge">
+                <span id="selected-entity-title">État — République Française</span>
+                <span id="selected-entity-tag" style="font-size:11px; background:#ffffff; color:#000080; padding:1px 5px;">Échelon national</span>
+              </div>
+
+              <div class="query-prompt">Que voulez-vous savoir ?</div>
+
+              <div class="query-options">
+                <button type="button" class="query-option-btn selected-q" id="q-btn-budget" onclick="selectQuestion('budget')">
+                  <span>📁</span>
+                  <span>Comment sont réparties les dépenses publiques et le budget ?</span>
+                </button>
+                <button type="button" class="query-option-btn" id="q-btn-competences" onclick="selectQuestion('competences')">
+                  <span>🏛️</span>
+                  <span>Quelles sont les compétences et missions de cette entité ?</span>
+                </button>
+                <button type="button" class="query-option-btn" id="q-btn-admin" onclick="selectQuestion('admin')">
+                  <span>⚙️</span>
+                  <span>Comment fonctionne l'administration locale ou nationale ?</span>
+                </button>
+                <button type="button" class="query-option-btn" id="q-btn-votes" onclick="selectQuestion('votes')">
+                  <span>🗳️</span>
+                  <span>Quels sont les scrutins et résultats des votes associés ?</span>
+                </button>
+              </div>
+
+              <div class="query-answer" id="query-answer-box"></div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <!-- Barre d'état Windows 98 -->
+    <footer class="status-bar">
+      <div class="status-cell win-panel-inset" style="flex:1;" id="status-left">
+        Sélection active : État — République Française (Échelon national)
+      </div>
+      <div class="status-cell win-panel-inset">
+        Mon Pays • GitHub Pages
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    /**
+     * Données institutionnelles, budgétaires, administratives et électorales
+     * pour l'État, les régions, les départements et les communes.
+     */
+    const TERRITORIES = {
+      etat: {
+        name: "État — République Française",
+        tag: "Échelon national",
+        path: "C:\\Mon Pays\\République Française (État)",
+        budget: "Budget général de l'État : ~495 Md€ de dépenses nettes. Principaux postes : Enseignement scolaire (64 Md€), Charge de la dette (52 Md€), Défense (47,2 Md€), Recherche & Enseignement supérieur (31,1 Md€), Solidarité et insertion.",
+        competences: "Compétences régaliennes (Défense, Justice, Police nationale, Diplomatie), éducation nationale, politique fiscale et monétaire, solidarité nationale et garanties fondamentales.",
+        admin: "Pouvoir exécutif (Président de la République, Premier ministre et ministères), Parlement (Assemblée nationale et Sénat) et administrations déconcentrées (préfectures, rectorats, directions régionales et départementales).",
+        votes: "Élection présidentielle (suffrage universel direct tous les 5 ans) et élections législatives (577 députés élus au scrutin uninominal majoritaire à deux tours)."
+      },
+      regions: {
+        idf: {
+          name: "Région Île-de-France",
+          tag: "Région (12,3 M hab.)",
+          path: "C:\\Mon Pays\\Régions\\Île-de-France",
+          budget: "Budget annuel d'environ 5,1 Md€. Axes majeurs : transports du quotidien (Île-de-France Mobilités), construction et rénovation des lycées, transition écologique et soutien aux entreprises.",
+          competences: "Lycées, transports régionaux (trains, RER, bus), formation professionnelle, aménagement du territoire et développement économique.",
+          admin: "Conseil régional de 209 élus présidé par le Président du Conseil régional, éclairé par le CESER.",
+          votes: "Élections régionales tous les 6 ans au scrutin de liste à deux tours avec prime majoritaire de 25 %.",
+          departements: {
+            "75": {
+              name: "Département de Paris (75)",
+              tag: "Collectivité à statut particulier",
+              budget: "Budget cumulé ville-département d'environ 11 Md€ consacré à l'action sociale, au logement, aux espaces verts, à la propreté et aux équipements de proximité.",
+              competences: "Cumule les compétences communales et départementales : aide sociale à l'enfance, RSA, collèges, voirie, état civil et urbanisme.",
+              admin: "Conseil de Paris (163 conseillers) siégeant comme conseil municipal et conseil départemental sous l'autorité du Maire de Paris.",
+              votes: "Élections municipales tous les 6 ans par secteur/arrondissement au scrutin de liste à deux tours.",
+              communes: ["Paris"]
+            },
+            "78": {
+              name: "Département des Yvelines (78)",
+              tag: "Département",
+              budget: "Budget départemental d'environ 1,6 Md€, dont plus de 55 % consacrés aux solidarités humaines (enfance, personnes âgées, handicap, insertion).",
+              competences: "Action sociale, gestion et équipement des collèges publics, entretien des routes départementales et soutien aux communes.",
+              admin: "Conseil départemental de 42 élus (21 cantons) siégeant à Versailles.",
+              votes: "Élections départementales tous les 6 ans au scrutin binominal paritaire à deux tours.",
+              communes: ["Versailles", "Saint-Germain-en-Laye"]
+            }
+          }
+        },
+        cvl: {
+          name: "Région Centre-Val de Loire",
+          tag: "Région (2,58 M hab.)",
+          path: "C:\\Mon Pays\\Régions\\Centre-Val de Loire",
+          budget: "Budget annuel d'environ 1,45 Md€, orienté vers les mobilités régionales (trains Rémi), la modernisation des lycées, la transition énergétique et la santé.",
+          competences: "Gestion des lycées, transports ferroviaires et routiers régionaux, formation professionnelle, développement économique et tourisme.",
+          admin: "Conseil régional de 77 conseillers régionaux siégeant à Orléans.",
+          votes: "Élections régionales tous les 6 ans au scrutin de liste à deux tours.",
+          departements: {
+            "37": {
+              name: "Département d'Indre-et-Loire (37)",
+              tag: "Département",
+              budget: "Budget départemental d'environ 710 M€, dominé par les solidarités sociales, les collèges, les routes départementales et le SDIS.",
+              competences: "Protection de l'enfance, accompagnement des personnes âgées et handicapées, gestion des collèges publics et entretien du réseau routier départemental.",
+              admin: "Conseil départemental de 38 élus (19 cantons) siégeant à Tours.",
+              votes: "Élections départementales tous les 6 ans au scrutin binominal paritaire à deux tours.",
+              communes: ["Tours", "Joué-lès-Tours", "Amboise"]
+            },
+            "45": {
+              name: "Département du Loiret (45)",
+              tag: "Département",
+              budget: "Budget départemental d'environ 790 M€, orienté vers l'action sociale, les routes, les collèges et l'aménagement du territoire.",
+              competences: "Solidarités humaines, collèges, voirie départementale et soutien aux collectivités locales.",
+              admin: "Conseil départemental de 42 élus (21 cantons) basé à Orléans.",
+              votes: "Élections départementales tous les 6 ans au scrutin binominal paritaire.",
+              communes: ["Orléans", "Montargis"]
+            }
+          }
+        },
+        ara: {
+          name: "Région Auvergne-Rhône-Alpes",
+          tag: "Région (8,1 M hab.)",
+          path: "C:\\Mon Pays\\Régions\\Auvergne-Rhône-Alpes",
+          budget: "Budget annuel d'environ 4,3 Md€, consacré aux TER et cars régionaux, aux lycées, à l'industrie, à l'innovation et à l'aménagement de la montagne.",
+          competences: "Lycées, transports régionaux, développement économique, formation professionnelle et aménagement du territoire.",
+          admin: "Conseil régional de 204 élus siégeant à Lyon.",
+          votes: "Élections régionales tous les 6 ans au scrutin de liste à deux tours.",
+          departements: {
+            "69": {
+              name: "Département du Rhône & Métropole de Lyon (69)",
+              tag: "Département / Métropole",
+              budget: "Budget de plus de 4,2 Md€ pour la Métropole de Lyon (exerçant compétences métropolitaines et départementales) et ~620 M€ pour le Département du Rhône.",
+              competences: "Action sociale, collèges, voirie, développement économique, urbanisme et transports urbains.",
+              admin: "Conseil de la Métropole de Lyon (élu au suffrage universel direct) et Conseil départemental du Rhône.",
+              votes: "Élections métropolitaines et départementales tous les 6 ans.",
+              communes: ["Lyon", "Villeurbanne"]
+            },
+            "38": {
+              name: "Département de l'Isère (38)",
+              tag: "Département",
+              budget: "Budget d'environ 1,65 Md€, réparti entre solidarités humaines, collèges, routes de montagne et espaces naturels.",
+              competences: "Aide sociale, gestion des collèges, routes départementales et soutien aux communes.",
+              admin: "Conseil départemental de 58 élus (29 cantons) siégeant à Grenoble.",
+              votes: "Élections départementales tous les 6 ans.",
+              communes: ["Grenoble", "Vienne"]
+            }
+          }
+        },
+        naq: {
+          name: "Région Nouvelle-Aquitaine",
+          tag: "Région (6,1 M hab.)",
+          path: "C:\\Mon Pays\\Régions\\Nouvelle-Aquitaine",
+          budget: "Budget d'environ 3,5 Md€, dédié aux transports ferroviaires et routiers régionaux, aux lycées, à l'agriculture et à la transition écologique.",
+          competences: "Lycées, mobilités régionales, développement économique, gestion des fonds européens et formation professionnelle.",
+          admin: "Conseil régional de 183 élus siégeant à Bordeaux.",
+          votes: "Élections régionales tous les 6 ans.",
+          departements: {
+            "33": {
+              name: "Département de la Gironde (33)",
+              tag: "Département",
+              budget: "Budget départemental d'environ 2,1 Md€, mobilisé pour l'action sociale, les collèges et la protection des territoires.",
+              competences: "Solidarités humaines, collèges publics, réseau routier départemental et espaces naturels sensibles.",
+              admin: "Conseil départemental de 66 élus (33 cantons) siégeant à Bordeaux.",
+              votes: "Élections départementales tous les 6 ans.",
+              communes: ["Bordeaux", "Mérignac"]
+            }
+          }
+        },
+        hdf: {
+          name: "Région Hauts-de-France",
+          tag: "Région (6,0 M hab.)",
+          path: "C:\\Mon Pays\\Régions\\Hauts-de-France",
+          budget: "Budget d'environ 3,9 Md€ axé sur la réindustrialisation, les transports scolaires et TER, et la rénovation des lycées.",
+          competences: "Lycées, transports régionaux, soutien à l'emploi et à la formation professionnelle.",
+          admin: "Conseil régional de 170 élus siégeant à Lille.",
+          votes: "Élections régionales tous les 6 ans.",
+          departements: {}
+        },
+        nor: {
+          name: "Région Normandie",
+          tag: "Région (3,3 M hab.)",
+          path: "C:\\Mon Pays\\Régions\\Normandie",
+          budget: "Budget d'environ 2,1 Md€ dédié aux trains normands, aux lycées, aux filières maritimes et énergétiques.",
+          competences: "Lycées, mobilité ferroviaire et routière régionale, formation professionnelle et aménagement du littoral.",
+          admin: "Conseil régional de 102 élus (siège à Rouen, assemblée à Caen).",
+          votes: "Élections régionales tous les 6 ans.",
+          departements: {}
+        },
+        ges: {
+          name: "Région Grand Est",
+          tag: "Région (5,5 M hab.)",
+          path: "C:\\Mon Pays\\Régions\\Grand Est",
+          budget: "Budget d'environ 3,6 Md€ orienté vers les mobilités transfrontalières, les lycées, la transition énergétique et l'industrie.",
+          competences: "Lycées, transports régionaux, coopération transfrontalière et développement économique.",
+          admin: "Conseil régional de 169 élus siégeant à Strasbourg.",
+          votes: "Élections régionales tous les 6 ans.",
+          departements: {}
+        },
+        bre: {
+          name: "Région Bretagne",
+          tag: "Région (3,4 M hab.)",
+          path: "C:\\Mon Pays\\Régions\\Bretagne",
+          budget: "Budget d'environ 1,9 Md€ consacré aux transports BreizhGo, aux lycées, à l'économie maritime et à la transition écologique.",
+          competences: "Lycées, transports régionaux, ports régionaux, formation professionnelle et vie culturelle.",
+          admin: "Conseil régional de 83 élus siégeant à Rennes.",
+          votes: "Élections régionales tous les 6 ans.",
+          departements: {}
+        },
+        pdl: {
+          name: "Région Pays de la Loire",
+          tag: "Région (3,9 M hab.)",
+          path: "C:\\Mon Pays\\Régions\\Pays de la Loire",
+          budget: "Budget d'environ 2,1 Md€ dédié aux transports Aléop, aux lycées, à l'emploi et à la transition énergétique.",
+          competences: "Lycées, transports régionaux, formation professionnelle et développement économique.",
+          admin: "Conseil régional de 93 élus siégeant à Nantes.",
+          votes: "Élections régionales tous les 6 ans.",
+          departements: {}
+        },
+        bfc: {
+          name: "Région Bourgogne-Franche-Comté",
+          tag: "Région (2,8 M hab.)",
+          path: "C:\\Mon Pays\\Régions\\Bourgogne-Franche-Comté",
+          budget: "Budget d'environ 1,85 Md€ axé sur les mobilités Mobigo, les lycées et la cohésion des territoires.",
+          competences: "Lycées, transports régionaux, formation professionnelle et aménagement du territoire.",
+          admin: "Conseil régional de 100 élus siégeant à Besançon et Dijon.",
+          votes: "Élections régionales tous les 6 ans.",
+          departements: {}
+        },
+        occ: {
+          name: "Région Occitanie",
+          tag: "Région (6,1 M hab.)",
+          path: "C:\\Mon Pays\\Régions\\Occitanie",
+          budget: "Budget d'environ 3,7 Md€ orienté vers les transports liO, les lycées, l'aéronautique et les énergies renouvelables.",
+          competences: "Lycées, transports régionaux, soutien à l'innovation et aménagement du territoire.",
+          admin: "Conseil régional de 158 élus siégeant à Toulouse et Montpellier.",
+          votes: "Élections régionales tous les 6 ans.",
+          departements: {}
+        },
+        pac: {
+          name: "Région Provence-Alpes-Côte d'Azur",
+          tag: "Région (5,1 M hab.)",
+          path: "C:\\Mon Pays\\Régions\\Provence-Alpes-Côte d'Azur",
+          budget: "Budget d'environ 2,9 Md€ consacré aux transports ZOU!, aux lycées, au plan climat et au tourisme.",
+          competences: "Lycées, transports régionaux, développement économique et préservation du littoral.",
+          admin: "Conseil régional de 123 élus siégeant à Marseille.",
+          votes: "Élections régionales tous les 6 ans.",
+          departements: {
+            "13": {
+              name: "Département des Bouches-du-Rhône (13)",
+              tag: "Département",
+              budget: "Budget départemental d'environ 2,6 Md€ orienté vers l'action sociale, les collèges et les infrastructures.",
+              competences: "Solidarités humaines, gestion des collèges, routes départementales et aide aux communes.",
+              admin: "Conseil départemental de 58 élus siégeant à Marseille.",
+              votes: "Élections départementales tous les 6 ans.",
+              communes: ["Marseille", "Aix-en-Provence"]
+            }
+          }
+        },
+        cor: {
+          name: "Collectivité de Corse",
+          tag: "Collectivité territoriale unique",
+          path: "C:\\Mon Pays\\Régions\\Collectivité de Corse",
+          budget: "Budget d'environ 1,4 Md€ réunissant les moyens de l'ancienne région et des deux anciens départements.",
+          competences: "Exerce les compétences régionales et départementales : lycées, collèges, action sociale, transports et routes.",
+          admin: "Assemblée de Corse (63 conseillers) et Conseil exécutif de Corse siégeant à Ajaccio.",
+          votes: "Élections territoriales tous les 6 ans.",
+          departements: {}
+        }
+      }
+    };
+
+    // État courant de la navigation et des filtres
+    const currentState = {
+      level: 'etat',
+      region: '',
+      dept: '',
+      commune: '',
+      question: 'budget',
+      tab: 'accueil'
+    };
+
+    // Initialise la liste déroulante des régions
+    function initSelectors() {
+      const regSelect = document.getElementById('filter-region');
+      Object.entries(TERRITORIES.regions).forEach(([code, data]) => {
+        const opt = document.createElement('option');
+        opt.value = code;
+        opt.textContent = data.name.replace('Région ', '');
+        regSelect.appendChild(opt);
+      });
+    }
+
+    // Déplie ou replie une branche de l'arborescence Windows
+    function toggleBranch(event, branchId) {
+      event.stopPropagation();
+      const branch = document.getElementById(branchId);
+      const btn = event.target;
+      if (!branch) return;
+      if (branch.classList.contains('collapsed')) {
+        branch.classList.remove('collapsed');
+        btn.textContent = '-';
+      } else {
+        branch.classList.add('collapsed');
+        btn.textContent = '+';
+      }
+    }
+
+    // Bascule entre les onglets du menu supérieur
+    function switchTab(tabName) {
+      currentState.tab = tabName;
+      document.querySelectorAll('.menu-item').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
+      });
+
+      const topPanel = document.getElementById('top-tab-panel');
+      const welcome = document.getElementById('welcome-section');
+
+      if (tabName === 'accueil') {
+        welcome.style.display = 'block';
+        topPanel.innerHTML = '';
+        return;
+      }
+
+      welcome.style.display = 'none';
+
+      if (tabName === 'etat') {
+        topPanel.innerHTML = `
+          <div class="section-panel">
+            <h2>Dossier : Budget de l'État (Loi de finances)</h2>
+            <p style="margin-bottom:8px;">Répartition schématique des principales missions budgétaires de l'État (en milliards d'euros) :</p>
+            <table class="win-file-table">
+              <thead>
+                <tr>
+                  <th>Mission budgétaire</th>
+                  <th>Montant approx.</th>
+                  <th>Part relative</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Enseignement scolaire</td>
+                  <td>64,0 Md€</td>
+                  <td><div class="bar-track"><div class="bar-fill" style="width:92%"></div></div></td>
+                </tr>
+                <tr>
+                  <td>Charge de la dette de l'État</td>
+                  <td>52,0 Md€</td>
+                  <td><div class="bar-track"><div class="bar-fill" style="width:75%"></div></div></td>
+                </tr>
+                <tr>
+                  <td>Défense nationale</td>
+                  <td>47,2 Md€</td>
+                  <td><div class="bar-track"><div class="bar-fill" style="width:68%"></div></div></td>
+                </tr>
+                <tr>
+                  <td>Recherche &amp; Enseignement supérieur</td>
+                  <td>31,1 Md€</td>
+                  <td><div class="bar-track"><div class="bar-fill" style="width:45%"></div></div></td>
+                </tr>
+                <tr>
+                  <td>Solidarité, insertion et égalité des chances</td>
+                  <td>30,4 Md€</td>
+                  <td><div class="bar-track"><div class="bar-fill" style="width:43%"></div></div></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else if (tabName === 'regions') {
+        topPanel.innerHTML = `
+          <div class="section-panel">
+            <h2>Dossier : Budget des Régions</h2>
+            <p style="margin-bottom:8px;">Les régions financent principalement les lycées, les transports régionaux (TER, cars) et le développement économique :</p>
+            <table class="win-file-table">
+              <thead>
+                <tr>
+                  <th>Région</th>
+                  <th>Budget annuel</th>
+                  <th>Compétences phares</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="cursor:pointer" onclick="selectEntity('region','idf','','')">
+                  <td>📁 Île-de-France</td>
+                  <td>~5,1 Md€</td>
+                  <td>Transports (IDFM), Lycées, Aménagement</td>
+                </tr>
+                <tr style="cursor:pointer" onclick="selectEntity('region','ara','','')">
+                  <td>📁 Auvergne-Rhône-Alpes</td>
+                  <td>~4,3 Md€</td>
+                  <td>TER, Lycées, Industrie &amp; Montagne</td>
+                </tr>
+                <tr style="cursor:pointer" onclick="selectEntity('region','naq','','')">
+                  <td>📁 Nouvelle-Aquitaine</td>
+                  <td>~3,5 Md€</td>
+                  <td>Mobilités, Agriculture, Transition écologique</td>
+                </tr>
+                <tr style="cursor:pointer" onclick="selectEntity('region','cvl','','')">
+                  <td>📁 Centre-Val de Loire</td>
+                  <td>~1,45 Md€</td>
+                  <td>Trains Rémi, Lycées, Patrimoine &amp; Santé</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else if (tabName === 'votes') {
+        topPanel.innerHTML = `
+          <div class="section-panel">
+            <h2>Dossier : Calendrier et fonctionnement des scrutins</h2>
+            <table class="win-file-table">
+              <thead>
+                <tr>
+                  <th>Élection</th>
+                  <th>Mandat</th>
+                  <th>Mode de scrutin</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>🗳️ Présidentielle</td>
+                  <td>5 ans</td>
+                  <td>Suffrage universel direct uninominal à deux tours</td>
+                </tr>
+                <tr>
+                  <td>🗳️ Législatives (577 députés)</td>
+                  <td>5 ans</td>
+                  <td>Scrutin uninominal majoritaire à deux tours par circonscription</td>
+                </tr>
+                <tr>
+                  <td>🗳️ Régionales</td>
+                  <td>6 ans</td>
+                  <td>Scrutin de liste à deux tours avec prime majoritaire de 25 %</td>
+                </tr>
+                <tr>
+                  <td>🗳️ Départementales</td>
+                  <td>6 ans</td>
+                  <td>Scrutin binominal paritaire (1 femme, 1 homme) par canton</td>
+                </tr>
+                <tr>
+                  <td>🗳️ Municipales</td>
+                  <td>6 ans</td>
+                  <td>Scrutin de liste paritaire (communes de 1 000 hab. et plus)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else if (tabName === 'admin') {
+        topPanel.innerHTML = `
+          <div class="section-panel">
+            <h2>Dossier : Architecture de l'Administration française</h2>
+            <p style="margin-bottom:8px;">L'organisation administrative articule l'<strong>État déconcentré</strong> (préfets, services de l'État) et les <strong>collectivités décentralisées</strong> (élus locaux) :</p>
+            <table class="win-file-table">
+              <thead>
+                <tr>
+                  <th>Échelon</th>
+                  <th>Collectivité décentralisée</th>
+                  <th>Représentant de l'État</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>National</td>
+                  <td>Gouvernement &amp; Parlement</td>
+                  <td>Ministères et administrations centrales</td>
+                </tr>
+                <tr>
+                  <td>Régional (18 régions)</td>
+                  <td>Conseil régional</td>
+                  <td>Préfet de région &amp; Recteur d'académie</td>
+                </tr>
+                <tr>
+                  <td>Départemental (101 dép.)</td>
+                  <td>Conseil départemental</td>
+                  <td>Préfet de département</td>
+                </tr>
+                <tr>
+                  <td>Communal (~34 900 communes)</td>
+                  <td>Conseil municipal &amp; Maire</td>
+                  <td>Maire (agent de l'État pour l'état civil et les élections)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+    }
+
+    // Met à jour les filtres en cascade État > Région > Département > Commune
+    function onFilterChange(source) {
+      const levelEl = document.getElementById('filter-level');
+      const regEl = document.getElementById('filter-region');
+      const deptEl = document.getElementById('filter-dept');
+      const comEl = document.getElementById('filter-commune');
+
+      if (source === 'level') {
+        if (levelEl.value === 'etat') {
+          resetToState();
+          return;
+        }
+        if (!regEl.value) {
+          regEl.value = 'idf';
+        }
+        populateDepts(regEl.value);
+        if (levelEl.value === 'region') {
+          selectEntity('region', regEl.value, '', '');
+        } else if (levelEl.value === 'departement') {
+          const firstDept = deptEl.options[1] ? deptEl.options[1].value : '';
+          if (firstDept) {
+            deptEl.value = firstDept;
+            populateCommunes(regEl.value, firstDept);
+            selectEntity('departement', regEl.value, firstDept, '');
+          } else {
+            selectEntity('region', regEl.value, '', '');
+          }
+        } else if (levelEl.value === 'commune') {
+          const firstDept = deptEl.options[1] ? deptEl.options[1].value : '';
+          if (firstDept) {
+            deptEl.value = firstDept;
+            populateCommunes(regEl.value, firstDept);
+            const firstCom = comEl.options[1] ? comEl.options[1].value : '';
+            if (firstCom) {
+              comEl.value = firstCom;
+              selectEntity('commune', regEl.value, firstDept, firstCom);
+            }
+          }
+        }
+      } else if (source === 'region') {
+        if (!regEl.value) {
+          resetToState();
+          return;
+        }
+        populateDepts(regEl.value);
+        selectEntity('region', regEl.value, '', '');
+      } else if (source === 'dept') {
+        if (!deptEl.value) {
+          selectEntity('region', regEl.value, '', '');
+          return;
+        }
+        populateCommunes(regEl.value, deptEl.value);
+        selectEntity('departement', regEl.value, deptEl.value, '');
+      } else if (source === 'commune') {
+        if (!comEl.value) {
+          selectEntity('departement', regEl.value, deptEl.value, '');
+          return;
+        }
+        selectEntity('commune', regEl.value, deptEl.value, comEl.value);
+      }
+    }
+
+    function populateDepts(regCode) {
+      const deptEl = document.getElementById('filter-dept');
+      const comEl = document.getElementById('filter-commune');
+      deptEl.innerHTML = '<option value="">-- Tous les départements --</option>';
+      comEl.innerHTML = '<option value="">-- Toutes les communes --</option>';
+      comEl.disabled = true;
+
+      const reg = TERRITORIES.regions[regCode];
+      if (!reg || Object.keys(reg.departements).length === 0) {
+        deptEl.disabled = true;
+        return;
+      }
+      deptEl.disabled = false;
+      Object.entries(reg.departements).forEach(([code, dData]) => {
+        const opt = document.createElement('option');
+        opt.value = code;
+        opt.textContent = dData.name.replace('Département ', '');
+        deptEl.appendChild(opt);
+      });
+    }
+
+    function populateCommunes(regCode, deptCode) {
+      const comEl = document.getElementById('filter-commune');
+      comEl.innerHTML = '<option value="">-- Toutes les communes --</option>';
+      const reg = TERRITORIES.regions[regCode];
+      const dept = reg && reg.departements[deptCode];
+      if (!dept || !dept.communes || dept.communes.length === 0) {
+        comEl.disabled = true;
+        return;
+      }
+      comEl.disabled = false;
+      dept.communes.forEach(cName => {
+        const opt = document.createElement('option');
+        opt.value = cName;
+        opt.textContent = cName;
+        comEl.appendChild(opt);
+      });
+    }
+
+    function resetToState() {
+      selectEntity('etat', '', '', '');
+    }
+
+    // Sélectionne une entité depuis la carte, les filtres ou l'arborescence
+    function selectEntity(level, regCode, deptCode, communeName) {
+      currentState.level = level;
+      currentState.region = regCode;
+      currentState.dept = deptCode;
+      currentState.commune = communeName;
+
+      const levelEl = document.getElementById('filter-level');
+      const regEl = document.getElementById('filter-region');
+      const deptEl = document.getElementById('filter-dept');
+      const comEl = document.getElementById('filter-commune');
+
+      levelEl.value = level;
+      regEl.value = regCode || '';
+
+      if (regCode) {
+        populateDepts(regCode);
+        if (deptCode) {
+          deptEl.value = deptCode;
+          populateCommunes(regCode, deptCode);
+          if (communeName) {
+            comEl.value = communeName;
+          }
+        }
+      } else {
+        deptEl.innerHTML = '<option value="">-- Sélectionner --</option>';
+        deptEl.disabled = true;
+        comEl.innerHTML = '<option value="">-- Sélectionner --</option>';
+        comEl.disabled = true;
+      }
+
+      document.querySelectorAll('.region-shape').forEach(poly => {
+        poly.classList.remove('active-region');
+      });
+      if (regCode) {
+        const activePoly = document.getElementById('reg-' + regCode);
+        if (activePoly) activePoly.classList.add('active-region');
+      }
+
+      document.querySelectorAll('.tree-row').forEach(r => r.classList.remove('selected'));
+      if (level === 'etat') {
+        document.getElementById('tree-etat').classList.add('selected');
+      } else if (regCode) {
+        const regRow = document.getElementById('tree-reg-' + regCode);
+        if (regRow) regRow.classList.add('selected');
+      }
+
+      renderEntityDetails();
+    }
+
+    // Sélectionne une question dans le panneau "Que voulez-vous savoir ?"
+    function selectQuestion(qKey) {
+      currentState.question = qKey;
+      document.querySelectorAll('.query-option-btn').forEach(btn => {
+        btn.classList.remove('selected-q');
+      });
+      const activeBtn = document.getElementById('q-btn-' + qKey);
+      if (activeBtn) activeBtn.classList.add('selected-q');
+      renderEntityDetails();
+    }
+
+    // Met à jour le badge d'entité, la barre d'adresse, la barre d'état et la réponse affichée
+    function renderEntityDetails() {
+      let data = TERRITORIES.etat;
+      let displayPath = data.path;
+
+      if (currentState.level === 'region' && currentState.region) {
+        data = TERRITORIES.regions[currentState.region];
+        displayPath = data.path;
+      } else if (currentState.level === 'departement' && currentState.region && currentState.dept) {
+        const reg = TERRITORIES.regions[currentState.region];
+        const dept = reg && reg.departements[currentState.dept];
+        if (dept) {
+          data = dept;
+          displayPath = reg.path + "\\" + dept.name;
+        }
+      } else if (currentState.level === 'commune' && currentState.commune) {
+        const reg = TERRITORIES.regions[currentState.region];
+        data = {
+          name: "Commune de " + currentState.commune,
+          tag: "Commune (Échelon local)",
+          budget: "Budget communal financé par la fiscalité locale (taxe foncière), la dotation globale de fonctionnement (DGF) versée par l'État et les recettes des services municipaux.",
+          competences: "Écoles maternelles et élémentaires, urbanisme (PLU), état civil, voirie communale, propreté, police municipale, équipements culturels et sportifs de proximité.",
+          admin: "Conseil municipal élu au suffrage universel direct tous les 6 ans et Maire (exécutif communal et agent de l'État pour l'état civil et les opérations électorales).",
+          votes: "Élections municipales tous les 6 ans : scrutin de liste à deux tours avec prime majoritaire de 50 % pour la liste arrivée en tête."
+        };
+        displayPath = (reg ? reg.path : "C:\\Mon Pays") + "\\" + currentState.commune;
+      }
+
+      document.getElementById('selected-entity-title').textContent = data.name;
+      document.getElementById('selected-entity-tag').textContent = data.tag;
+      document.querySelector('#address-path span').textContent = displayPath;
+      document.getElementById('status-left').textContent =
+        "Sélection active : " + data.name + " (" + data.tag + ")";
+
+      const answerText = data[currentState.question] || data.budget;
+      document.getElementById('query-answer-box').innerHTML = `
+        <strong>${data.name} :</strong><br>
+        <span>${answerText}</span>
+      `;
+    }
+
+    // Initialisation au chargement de la page
+    initSelectors();
+    renderEntityDetails();
+  </script>
 </body>
 </html>
